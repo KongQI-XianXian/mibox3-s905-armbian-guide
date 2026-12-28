@@ -97,10 +97,9 @@ label Armbian
     initrd /uInitrd
     fdt /dtb/amlogic/meson-gxbb-p201.dtb
     append root=UUID=<你的_ROOTFS_UUID> rootflags=data=writeback rw rootwait rootfstype=ext4 console=ttyAML0,115200n8 console=tty0 no_console_suspend consoleblank=0 fsck.fix=yes fsck.repair=yes net.ifnames=0 max_loop=128 loglevel=1 voutmode=hdmi disablehpd=false overscan=100 sdrmode=auto video=HDMI-A-1:1920x1080@60e plymouth.enable=0
+```
     
----
-
-
+----------------------------------------------------------
 四、 实测状态与优化记录
 CPU 频率（S905-H + meson-gxbb-p201.dtb）：
 
@@ -110,14 +109,17 @@ CPU 频率（S905-H + meson-gxbb-p201.dtb）：
 
 稳妥降频（可选）：若需 7×24 小时挂机更凉爽稳定，可将最高频率限制回原厂标称的 1536 MHz：
 
-Bash
+```bash
 echo 1536000 > /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq
+```
+
 FinalShell 左侧监控显示 0% 排查：
 
 Armbian 默认 Shell 为 zsh，可能导致 FinalShell 4.x 无法正常解析系统监控。如需恢复显示，可切换回 bash 后重连：
 
-Bash
+```bash
 chsh -s /bin/bash
+```
 或直接使用自带的 htop / armbianmonitor -m 查看实时资源占用（更省 1GB 内存）。
 
 （可选）写入内置 eMMC：U 盘稳定运行后，可参考 7Ji 的 gxbb-emmc.html 文档配合 ampart 工具重新规划 4GB eMMC 分区表并将系统写入内置闪存。
