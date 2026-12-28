@@ -97,9 +97,8 @@ label Armbian
     initrd /uInitrd
     fdt /dtb/amlogic/meson-gxbb-p201.dtb
     append root=UUID=<你的_ROOTFS_UUID> rootflags=data=writeback rw rootwait rootfstype=ext4 console=ttyAML0,115200n8 console=tty0 no_console_suspend consoleblank=0 fsck.fix=yes fsck.repair=yes net.ifnames=0 max_loop=128 loglevel=1 voutmode=hdmi disablehpd=false overscan=100 sdrmode=auto video=HDMI-A-1:1920x1080@60e plymouth.enable=0
-
-
-
+    
+---
 
 
 四、 实测状态与优化记录
